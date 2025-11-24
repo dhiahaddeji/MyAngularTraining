@@ -1,1 +1,52 @@
-<p>form works!</p>
+<div class="container mt-3">
+  <h3>Ajouter un commentaire</h3>
+
+  <form (ngSubmit)="submitFeedback()" #feedbackForm="ngForm">
+
+    <div class="mb-3">
+      <label class="form-label">Votre nom</label>
+      <input
+        type="text"
+        class="form-control"
+        name="id_user"
+        required
+        [(ngModel)]="feedback.id_user">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Commentaire</label>
+      <textarea
+        class="form-control"
+        rows="3"
+        name="comment"
+        required
+        [(ngModel)]="feedback.comment"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Note (1 à 5)</label>
+      <input
+        type="number"
+        class="form-control"
+        name="rating"
+        min="1"
+        max="5"
+        required
+        [(ngModel)]="feedback.rating">
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="feedbackForm.invalid">
+      Envoyer
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-secondary ms-2"
+      (click)="cancel()">
+      Annuler
+    </button>
+  </form>
+</div>

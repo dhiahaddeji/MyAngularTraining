@@ -1,8 +1,7 @@
-export class Feedback{
-    id:number;
-    id_user:number;
-    id_event:number;
-    content:String;
-    rate:number;
-    date:Date;
+export interface Feedback {
+  id?: number;
+  id_event: number;
+  id_user: string;
+  comment: string;
+  rating: number;
 }

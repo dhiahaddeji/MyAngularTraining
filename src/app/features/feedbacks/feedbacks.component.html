@@ -1,1 +1,27 @@
-<router-outlet></router-outlet>
+<h2 class="mt-3">Commentaires de l'événement {{ eventId }}</h2>
+
+<!-- Liste des commentaires -->
+<div class="mt-3">
+  <h4>Liste des commentaires</h4>
+
+  <div *ngIf="feedbacks.length === 0" class="text-muted">
+    Aucun commentaire pour le moment.
+  </div>
+
+  <ul class="list-group" *ngIf="feedbacks.length > 0">
+    <li class="list-group-item" *ngFor="let fb of feedbacks">
+      <strong>{{ fb.id_user }}</strong>
+      <span class="text-warning"> ({{ fb.rating }}/5)</span>
+      <p class="mb-0">{{ fb.comment }}</p>
+    </li>
+  </ul>
+</div>
+
+<!-- Formulaire d'ajout -->
+<div class="mt-4" *ngIf="showForm">
+  <app-feedback-form
+    [eventId]="eventId"
+    (submitted)="loadFeedbacks()"
+    (cancelled)="showForm = false">
+  </app-feedback-form>
+</div>
